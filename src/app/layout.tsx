@@ -46,11 +46,13 @@ export default function RootLayout({
             <div
               className={clsx("w-full grow items-center", verticalStackStyle, getPageGutterStyle())}
             >
-              <main className={clsx("container grow", verticalStackStyle)}>
-                <BreadcrumbsAndSponsor />
-                <div className="flex grow flex-col space-y-4">{children}</div>
-              </main>
-              <Footer />
+              <div className={clsx("mx-auto w-full max-w-384 grow", verticalStackStyle)}>
+                <main className={clsx("w-full grow", verticalStackStyle)}>
+                  <BreadcrumbsAndSponsor />
+                  <div className="flex grow flex-col space-y-4">{children}</div>
+                </main>
+                <Footer />
+              </div>
             </div>
           </div>
         </Providers>
