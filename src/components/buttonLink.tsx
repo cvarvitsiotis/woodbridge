@@ -1,6 +1,12 @@
-import { ButtonRootProps } from "@heroui/react";
-import StyledButton from "@/components/styledButton";
+"use client";
+
 import { AnchorHTMLAttributes, ReactNode } from "react";
+import { ButtonVariants } from "@heroui/styles";
+import { CustomButtonVariant, getStyledButtonClassName } from "@/components/styledButton";
+import clsx from "clsx";
+import { Ripple } from "m3-ripple";
+
+import "m3-ripple/ripple.css";
 
 export default function ButtonLink({
   href,
@@ -13,24 +19,28 @@ export default function ButtonLink({
   children,
 }: {
   isExternal?: boolean;
-  customVariantColor?: "ghostPrimary" | "ghostSecondary";
+  customVariantColor?: CustomButtonVariant;
   children: ReactNode;
 } & AnchorHTMLAttributes<HTMLAnchorElement> &
-  ButtonRootProps) {
+  Pick<ButtonVariants, "size" | "variant">) {
+  const buttonClassName = clsx(
+    getStyledButtonClassName({
+      customVariantColor,
+      size,
+      variant,
+    }),
+    className,
+  );
+
   return (
     <a
       href={href}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
       download={download}
+      className={buttonClassName}
     >
-      <StyledButton
-        variant={variant}
-        customVariantColor={customVariantColor}
-        size={size}
-        className={className}
-      >
-        {children}
-      </StyledButton>
+      <Ripple />
+      {children}
     </a>
   );
 }
