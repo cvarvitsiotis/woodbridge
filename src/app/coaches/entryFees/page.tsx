@@ -6,13 +6,18 @@ import { getParagraphStyle, getSubheaderStyle } from "@/styles/styles";
 import PageHeader from "@/components/pageHeader";
 import List from "@/components/list";
 import { ReactNode } from "react";
+import SectionHeading from "@/components/sectionHeading";
 
 export const metadata: Metadata = {
   title: pages.entryFees.menuLabel,
 };
 
 function Subheader({ padTop, children }: { padTop?: boolean; children: ReactNode }) {
-  return <h1 className={clsx(padTop && "pt-4", getSubheaderStyle())}>{children}</h1>;
+  return (
+    <SectionHeading className={clsx(padTop && "pt-4", getSubheaderStyle())}>
+      {children}
+    </SectionHeading>
+  );
 }
 
 function Total({ children }: { children: ReactNode }) {

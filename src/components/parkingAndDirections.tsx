@@ -13,6 +13,7 @@ import ButtonLink from "@/components/buttonLink";
 import StyledAlert from "@/components/styledAlert";
 import StyledButton from "./styledButton";
 import ParagraphLink from "@/components/paragraphLink";
+import SectionHeading from "@/components/sectionHeading";
 
 const locations = {
   lot0: "33.67441530099316%2C-117.74813794406717",
@@ -263,7 +264,7 @@ function Instructions() {
 function InstructionsSection() {
   return (
     <>
-      <h1 className={clsx("pt-6", getSubheaderStyle())}>Directions</h1>
+      <SectionHeading className={clsx("pt-6", getSubheaderStyle())}>Directions</SectionHeading>
       <div className="flex flex-col items-center justify-start gap-x-10 gap-y-8 lg:flex-row lg:items-start">
         <Instructions />
         <GreatParkParkingLots />
@@ -647,7 +648,9 @@ function SaturdayNightSoldOutModal() {
 function ParkingPasses() {
   return (
     <>
-      <h1 className={clsx("pt-6", getSubheaderStyle())}>Parking Passes</h1>
+      <SectionHeading className={clsx("pt-6", getSubheaderStyle())}>
+        Parking Passes
+      </SectionHeading>
       <div className="space-y-4 pl-6">
         <p>
           All vehicles (including school vans) must purchase a parking pass online for $20 + fee.

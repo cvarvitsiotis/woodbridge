@@ -6,6 +6,7 @@ import { Table } from "@heroui/react";
 import clsx from "clsx";
 import StyledTableCell from "./styledTableCell";
 import { ColumnProps } from "react-aria-components/Table";
+import SectionHeading from "@/components/sectionHeading";
 
 const teamColumns: ColumnProps[] = [
   { id: "name", textValue: "School", isRowHeader: true },
@@ -112,7 +113,9 @@ export default function FeaturedTeamsAndIndividualsSection({
 }) {
   return (
     <>
-      <h1 className={clsx("pt-10", getSubheaderStyle())}>{sectionDescription}</h1>
+      <SectionHeading className={clsx("pt-10", getSubheaderStyle())}>
+        {sectionDescription}
+      </SectionHeading>
       {teams?.length ? (
         <div
           className={clsx(

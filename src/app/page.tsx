@@ -391,9 +391,9 @@ export default function Home() {
                 <span className="absolute mx-auto box-content flex w-fit border bg-linear-to-r from-pink-500 via-indigo-500 to-green-500 bg-clip-text text-center text-5xl font-extrabold tracking-tight text-transparent blur-xl select-none md:text-7xl">
                   Under the Lights
                 </span>
-                <h1 className="relative top-0 flex h-auto w-fit items-center justify-center bg-linear-to-r from-pink-500 via-indigo-500 to-green-500 bg-clip-text py-2 text-center text-5xl font-extrabold tracking-tight text-transparent select-auto md:text-7xl">
+                <div className="relative top-0 flex h-auto w-fit items-center justify-center bg-linear-to-r from-pink-500 via-indigo-500 to-green-500 bg-clip-text py-2 text-center text-5xl font-extrabold tracking-tight text-transparent select-auto md:text-7xl">
                   Under the Lights
-                </h1>
+                </div>
               </div>
             </>
           )}
@@ -417,7 +417,7 @@ export default function Home() {
             siteConfig.showAmbientVideo && !isScreenShort && "sm:mt-30",
           )}
         >
-          <div
+          <h1
             className={clsx(
               "flex flex-col items-center -space-y-1",
               siteConfig.showAmbientVideo &&
@@ -440,7 +440,7 @@ export default function Home() {
               <CamelCapClassic isScreenShort={isScreenShort}>COUNTRY</CamelCapClassic>{" "}
               <CamelCapClassic isScreenShort={isScreenShort}>CLASSIC</CamelCapClassic>
             </div>
-          </div>
+          </h1>
 
           <div className={clsx(!siteConfig.showAmbientVideo && "mt-3")}>
             <PresentedByAsics

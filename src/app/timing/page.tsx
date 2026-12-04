@@ -7,6 +7,7 @@ import { Metadata } from "next";
 import { ReactNode } from "react";
 import { TabProps, Tabs } from "@heroui/react";
 import ParseLIFAndGenerateResults from "@/components/parseLIFAndGenerateResults";
+import SectionHeading from "@/components/sectionHeading";
 
 export const metadata: Metadata = {
   title: pages.timing.menuLabel,
@@ -21,7 +22,7 @@ const tabLabels = {
 function Section({ subheader, children }: { subheader: string; children: ReactNode }) {
   return (
     <div className="space-y-4 pt-6">
-      <h1 className={getSubheaderStyle()}>{subheader}</h1>
+      <SectionHeading className={getSubheaderStyle()}>{subheader}</SectionHeading>
       <div className="space-y-4">{children}</div>
     </div>
   );
