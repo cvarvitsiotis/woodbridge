@@ -1,8 +1,7 @@
 "use client";
 
-import { useWindowDimensions } from "@/hooks/useWindowDimensions";
 import { EmptyState, Table, TableLayout, Virtualizer } from "@heroui/react";
-import { JSX, ReactNode, useEffect, useState } from "react";
+import { JSX, ReactNode } from "react";
 import { ColumnProps } from "react-aria-components/Table";
 
 const layoutOptions = { rowHeight: 37 };
@@ -20,16 +19,6 @@ export default function DynamicTable({
   ariaLabel: string;
   children: ReactNode;
 }) {
-  const [mounted, setMounted] = useState(false);
-  const windowDimensions = useWindowDimensions();
-  // eslint-disable-next-line
-  useEffect(() => setMounted(true), []);
-
-  const maxTableHeight =
-    mounted && windowDimensions.height !== undefined
-      ? Math.floor(windowDimensions.height * 0.7)
-      : 300;
-
   return (
     <div className="mx-auto w-fit max-w-full space-y-4">
       {topContent}
@@ -40,8 +29,7 @@ export default function DynamicTable({
           <Table.ScrollContainer>
             <Table.Content
               aria-label={ariaLabel}
-              className="min-h-52 overflow-auto whitespace-nowrap"
-              style={{ maxHeight: `${maxTableHeight}px` }}
+              className="max-h-[70dvh] min-h-52 overflow-auto whitespace-nowrap"
             >
               <Table.Header columns={columns} className="h-full">
                 {(column) => (

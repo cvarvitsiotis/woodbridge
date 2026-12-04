@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+@custom-variant short (@media (max-height: 768px));
+@custom-variant not-short (@media (min-height: 769px));
+
 @theme inline {
   --font-sans: var(--font-inter);
   --font-serif: var(--font-newsreader);
