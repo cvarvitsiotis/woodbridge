@@ -1,5 +1,4 @@
 import clsx from "clsx";
-import { fontSerif } from "@/styles/fonts";
 import { linkVariants } from "@heroui/styles";
 
 export function getParagraphStyle(
@@ -17,7 +16,7 @@ export function getParagraphStyle(
     isSerif ? "font-normal" : "font-light",
     sizeOnSmallerScreen,
     sizeOnLargerScreen,
-    isSerif && fontSerif.className,
+    isSerif && "font-serif",
   );
 }
 

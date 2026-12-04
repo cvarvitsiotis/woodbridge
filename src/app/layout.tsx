@@ -12,6 +12,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { dates } from "@/config/dates";
 import { getPageGutterStyle } from "@/styles/styles";
 import clsx from "clsx";
+import { fontSans, fontSerif } from "@/styles/fonts";
 
 const verticalStackStyle = "flex flex-col space-y-3 sm:space-y-4";
 
@@ -32,7 +33,11 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html suppressHydrationWarning lang="en">
+    <html
+      className={clsx(fontSans.variable, fontSerif.variable)}
+      suppressHydrationWarning
+      lang="en"
+    >
       <head />
       <Body>
         <Providers>

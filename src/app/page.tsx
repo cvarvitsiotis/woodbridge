@@ -5,7 +5,6 @@ import clsx from "clsx";
 import { pageParents, pages, siteConfig } from "@/config/site";
 import { CalendarIcon } from "@/components/icons";
 import { dates } from "@/config/dates";
-import { fontSerif } from "@/styles/fonts";
 import PresentedByAsics from "@/components/presentedByAsics";
 import { useWindowDimensions } from "@/hooks/useWindowDimensions";
 import BaseLink from "@/components/baseLink";
@@ -383,12 +382,7 @@ export default function Home() {
         <div className="z-10 text-center">
           {!siteConfig.showAmbientVideo && (
             <>
-              <div
-                className={clsx(
-                  "text-4xl font-light tracking-tight md:text-5xl",
-                  fontSerif.className,
-                )}
-              >
+              <div className="font-serif text-4xl font-light tracking-tight md:text-5xl">
                 Kick off the season
               </div>
               <div className="flex w-full items-center justify-center">
@@ -403,7 +397,7 @@ export default function Home() {
           )}
           <div
             className={clsx(
-              fontSerif.className,
+              "font-serif",
               siteConfig.showAmbientVideo
                 ? "text-6xl/12 font-medium tracking-tighter text-yellow-100"
                 : "pt-2 text-4xl font-light tracking-tight md:text-5xl",
