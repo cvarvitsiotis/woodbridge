@@ -6,7 +6,7 @@ import clsx from "clsx";
 
 import NavbarDropdown from "@/components/navbarDropdown";
 
-import { pages, pageParents, siteConfig } from "@/config/site";
+import { isCurrentPage, pages, pageParents, siteConfig } from "@/config/site";
 import { XIcon, InstagramIcon, MenuLogo } from "@/components/icons";
 import { urls } from "@/config/data";
 import BaseLink from "@/components/baseLink";
@@ -49,6 +49,7 @@ function Menus({
   return (
     <>
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.coaches}
         pageItems={[
@@ -61,6 +62,7 @@ function Menus({
         onAction={handleMenuAction}
       />
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.racingInfo}
         pageItems={[
@@ -73,6 +75,7 @@ function Menus({
         onAction={handleMenuAction}
       />
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.generalInfo}
         pageItems={[
@@ -85,6 +88,7 @@ function Menus({
         onAction={handleMenuAction}
       />
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.results}
         pageItems={[pages.raceResults, pages.allTimeLists]}
@@ -98,7 +102,7 @@ function Menus({
             isMenu && "h-10",
             isHomePage && !isMenu && siteConfig.showAmbientVideo
               ? "text-white"
-              : pathname === pages.contact.path
+              : isCurrentPage(pages.contact, pathname)
                 ? "text-accent"
                 : "text-foreground",
           )}
