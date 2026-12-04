@@ -115,12 +115,12 @@ function Menus({
 function SocialsLinks({ isHomePage }: { isHomePage: boolean }) {
   return (
     <div className="flex gap-6">
-      <BaseLink isExternal href={urls.socials.twitter}>
+      <BaseLink isExternal href={urls.socials.twitter} aria-label="Find Woodbridge on X">
         <XIcon
           className={isHomePage && siteConfig.showAmbientVideo ? "text-white" : "text-zinc-500"}
         />
       </BaseLink>
-      <BaseLink isExternal href={urls.socials.instagram}>
+      <BaseLink isExternal href={urls.socials.instagram} aria-label="Find Woodbridge on Instagram">
         <InstagramIcon
           className={isHomePage && siteConfig.showAmbientVideo ? "text-white" : "text-zinc-500"}
         />
@@ -132,6 +132,7 @@ function SocialsLinks({ isHomePage }: { isHomePage: boolean }) {
 function MenuToggleButton({ isHomePage, onClick }: { isHomePage: boolean; onClick: () => void }) {
   return (
     <button
+      aria-label="Open navigation menu"
       onClick={onClick}
       className={clsx(
         "lg:hidden",

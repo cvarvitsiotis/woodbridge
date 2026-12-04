@@ -16,11 +16,21 @@ export const metadata: Metadata = {
   title: pages.partners.menuLabel,
 };
 
-function Sponsor({ url, motto, children }: { url: string; motto: string; children: ReactNode }) {
+function Sponsor({
+  url,
+  motto,
+  ariaLabel,
+  children,
+}: {
+  url: string;
+  motto: string;
+  ariaLabel: string;
+  children: ReactNode;
+}) {
   return (
     <div className="grid items-center justify-center gap-x-2 gap-y-2 pt-12 md:auto-cols-fr md:grid-flow-col">
       <div className="justify-self-center rounded-4xl md:justify-self-auto">
-        <BaseLink isExternal href={url}>
+        <BaseLink isExternal href={url} aria-label={`Visit ${ariaLabel}`}>
           {children}
         </BaseLink>
       </div>
@@ -46,22 +56,38 @@ export default function Page() {
         Our partners make this great meet possible.
       </p>
       <div className="mx-auto max-w-xl">
-        <Sponsor url={urls.partners.asics} motto="sound mind, sound body">
+        <Sponsor
+          url={urls.partners.asics}
+          motto="sound mind, sound body"
+          ariaLabel="ASICS"
+        >
           <AsicsLogo height="h-16" />
         </Sponsor>
-        <Sponsor url={urls.partners.athletic} motto="The digital hub for the running community">
+        <Sponsor
+          url={urls.partners.athletic}
+          motto="The digital hub for the running community"
+          ariaLabel={siteConfig.athleticNet}
+        >
           <div className="relative aspect-8977/2235 h-15">
-            <Image fill src={athletic} quality={100} alt={siteConfig.athleticNet} />
+            <Image fill src={athletic} quality={100} alt="" />
           </div>
         </Sponsor>
-        <Sponsor url={urls.athleticNet.irvineTiming} motto="Measure the moment">
+        <Sponsor
+          url={urls.athleticNet.irvineTiming}
+          motto="Measure the moment"
+          ariaLabel="Irvine Timing"
+        >
           <div className="relative aspect-350/350 h-32 contrast-75">
-            <Image fill src={irvineTiming} quality={100} alt="Irvine Timing" />
+            <Image fill src={irvineTiming} quality={100} alt="" />
           </div>
         </Sponsor>
-        <Sponsor url={urls.partners.greatPark} motto="Grounded in history, driven by community">
+        <Sponsor
+          url={urls.partners.greatPark}
+          motto="Grounded in history, driven by community"
+          ariaLabel={siteConfig.greatPark}
+        >
           <div className="relative aspect-3600/3600 h-32">
-            <Image fill src={greatPark} quality={100} alt={siteConfig.greatPark} />
+            <Image fill src={greatPark} quality={100} alt="" />
           </div>
         </Sponsor>
       </div>

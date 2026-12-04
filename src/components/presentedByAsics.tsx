@@ -27,7 +27,7 @@ export default function PresentedByAsics({
       )}
     >
       <span className={clsx(isBreadcrumb && "hidden sm:block")}>Presented by</span>
-      <BaseLink isExternal href={urls.partners.asics}>
+      <BaseLink isExternal href={urls.partners.asics} aria-label="Visit ASICS">
         <AsicsLogo
           color={isHomePage ? "text-white" : undefined}
           height={isHomePage ? clsx("h-12", isHomePage && !isScreenShort && "md:h-14") : undefined}

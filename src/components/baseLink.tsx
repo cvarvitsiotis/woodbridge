@@ -13,6 +13,7 @@ export default function BaseLink({
   underline,
   applyBaseLinkStyle = true,
   onClick,
+  "aria-label": ariaLabel,
   children,
 }: {
   href: string;
@@ -24,6 +25,7 @@ export default function BaseLink({
   underline?: boolean;
   applyBaseLinkStyle?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
+  "aria-label"?: string;
   children: ReactNode;
 }) {
   return (
@@ -34,6 +36,7 @@ export default function BaseLink({
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
       className={clsx(applyBaseLinkStyle && getBaseLinkStyle(accentColor, underline), className)}
       onClick={onClick}
+      aria-label={ariaLabel}
     >
       {children}
     </NextLink>
