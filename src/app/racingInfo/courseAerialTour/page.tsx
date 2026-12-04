@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { pages } from "@/config/site";
 import PageHeader from "@/components/pageHeader";
 import StyledAlert from "@/components/styledAlert";
-import BaseLink from "@/components/baseLink";
+import ParagraphLink from "@/components/paragraphLink";
 
 export const metadata: Metadata = {
   title: pages.courseAerialTour.menuLabel,
@@ -17,12 +17,13 @@ export default function Page() {
       <div className="mx-auto pt-6">
         <StyledAlert status="accent" includeIndicator={true} isBaseSize={true} className="py-2">
           We also have a{" "}
-          <BaseLink
+          <ParagraphLink
             href={pages.courseAndVenueMap.path}
+            inheritTypography
             className="font-semibold text-accent-soft-foreground"
           >
             {pages.courseAndVenueMap.menuLabel}
-          </BaseLink>
+          </ParagraphLink>
           .
         </StyledAlert>
       </div>

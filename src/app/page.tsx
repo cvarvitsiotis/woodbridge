@@ -16,6 +16,7 @@ import { Modal } from "@heroui/react";
 import StyledButton from "@/components/styledButton";
 import Image from "next/image";
 import { getParagraphStyle } from "@/styles/styles";
+import ParagraphLink from "@/components/paragraphLink";
 
 function SingleAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
   if (new Date().getFullYear() < dates.meetStartDateParts.year) {
@@ -146,8 +147,9 @@ function AlertMessageLink({
   text: string;
 }) {
   return (
-    <BaseLink
+    <ParagraphLink
       href={href}
+      inheritTypography
       className={clsx(
         "font-semibold",
         siteConfig.showAmbientVideo ? "text-white" : "text-warning-soft-foreground",
@@ -155,7 +157,7 @@ function AlertMessageLink({
       )}
     >
       {text}
-    </BaseLink>
+    </ParagraphLink>
   );
 }
 

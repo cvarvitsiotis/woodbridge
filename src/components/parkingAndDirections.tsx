@@ -9,10 +9,10 @@ import { ParkingInstructionType, ParkingInstructionTypes } from "@/types";
 import { getBaseLinkStyle, getParagraphStyle, getSubheaderStyle } from "@/styles/styles";
 import { dates } from "@/config/dates";
 import { urls } from "@/config/data";
-import BaseLink from "@/components/baseLink";
 import ButtonLink from "@/components/buttonLink";
 import StyledAlert from "@/components/styledAlert";
 import StyledButton from "./styledButton";
+import ParagraphLink from "@/components/paragraphLink";
 
 const locations = {
   lot0: "33.67441530099316%2C-117.74813794406717",
@@ -164,7 +164,7 @@ const instructionSections = {
 function InstructionModal({ instruction }: { instruction: ParkingInstructionType }) {
   return (
     <Modal>
-      <Modal.Trigger className={getBaseLinkStyle()}>
+      <Modal.Trigger className={getBaseLinkStyle(true, true)}>
         Turn by turn instructions from {instruction.modalLinkLabel}
       </Modal.Trigger>
       <Modal.Backdrop>
@@ -275,16 +275,16 @@ function InstructionsSection() {
 function MapLink({ location, includeWaypoint }: { location: string; includeWaypoint: boolean }) {
   return (
     <div>
-      <BaseLink
+      <ParagraphLink
         isExternal
-        aria-label="Google Maps"
+        inheritTypography
         href={
           `https://www.google.com/maps/dir/?api=1&destination=${location}` +
           (includeWaypoint ? `&waypoints=${locations.waypoint}` : "")
         }
       >
         Google Maps
-      </BaseLink>
+      </ParagraphLink>
       {includeWaypoint && (
         <p className="inline">
           {" "}

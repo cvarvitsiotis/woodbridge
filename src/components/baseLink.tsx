@@ -10,6 +10,7 @@ export default function BaseLink({
   scroll,
   className,
   accentColor,
+  underline,
   applyBaseLinkStyle = true,
   onClick,
   children,
@@ -20,6 +21,7 @@ export default function BaseLink({
   scroll?: boolean;
   className?: string;
   accentColor?: boolean;
+  underline?: boolean;
   applyBaseLinkStyle?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   children: ReactNode;
@@ -30,7 +32,7 @@ export default function BaseLink({
       prefetch={prefetch}
       scroll={scroll}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
-      className={clsx(applyBaseLinkStyle && getBaseLinkStyle(accentColor), className)}
+      className={clsx(applyBaseLinkStyle && getBaseLinkStyle(accentColor, underline), className)}
       onClick={onClick}
     >
       {children}
