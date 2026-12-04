@@ -8,6 +8,7 @@ import { getParagraphStyle } from "@/styles/styles";
 import PageHeader from "@/components/pageHeader";
 import List from "@/components/list";
 import ParagraphLink from "@/components/paragraphLink";
+import Prose from "@/components/prose";
 
 export const metadata: Metadata = {
   title: pages.about.menuLabel,
@@ -19,7 +20,7 @@ export default function Page() {
       <PageHeader>
         <span className="font-bold">Welcome</span> to Woodbridge
       </PageHeader>
-      <div className={clsx("space-y-4 pt-10", getParagraphStyle(false, true))}>
+      <Prose className={clsx("space-y-4 pt-10", getParagraphStyle(false, true))}>
         <p>
           The {dates.meetStartDateParts.year} {siteConfig.woodbridgeCrossCountryClassic}{" "}
           {siteConfig.presentedByAsics} is scheduled for {dates.meetStartDateParts.monthDayLong}-
@@ -113,7 +114,7 @@ export default function Page() {
           <p>{people.louie}</p>
           <p>{siteConfig.woodbridgeHighSchoolCrossCountry}</p>
         </div>
-      </div>
+      </Prose>
     </>
   );
 }

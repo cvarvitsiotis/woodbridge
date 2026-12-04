@@ -9,6 +9,7 @@ import clsx from "clsx";
 import List from "@/components/list";
 import { dates } from "@/config/dates";
 import ParagraphLink from "@/components/paragraphLink";
+import Prose from "@/components/prose";
 
 export const metadata: Metadata = {
   title: pages.preOrderTShirts.menuLabel,
@@ -20,7 +21,7 @@ export default function Page() {
       <PageHeader>
         <span className="font-bold">Pre-Order</span> T-Shirts
       </PageHeader>
-      <div className={clsx("space-y-4 pt-10", getParagraphStyle())}>
+      <Prose className={clsx("space-y-4 pt-10", getParagraphStyle())}>
         <p>
           Every year, T-Shirts sell out and some athletes/families miss out on this unique souvenir.
           By pre-ordering T-Shirts for your team, you ensure that everyone gets the size they want
@@ -53,7 +54,7 @@ export default function Page() {
             </List>
           </>
         )}
-      </div>
+      </Prose>
       {new Date() >= dates.preOrderTShirtsStartDateParts.date && (
         <div className="pt-10">
           <div className="relative mx-auto aspect-2835/3440 w-64 max-w-full sm:w-96">
