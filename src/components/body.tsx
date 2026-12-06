@@ -13,7 +13,7 @@ export default function Body({ children }: { children: ReactNode }) {
   return (
     <body
       className={clsx(
-        "bg-linear-to-br from-indigo-200 to-[#ffd1b9]",
+        "bg-linear-to-br bg-fixed from-indigo-200 to-[#ffd1b9]",
         isHomePage ? "from-65%" : "from-50%",
         "font-sans antialiased",
       )}
