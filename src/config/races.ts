@@ -1,3 +1,4 @@
+import { data } from "@/config/data";
 import { DivisionsType, DivisionType, LevelsType, RaceType } from "@/types";
 
 export const genders = {
@@ -2732,7 +2733,7 @@ export function getRaceDescription(race: RaceType): string {
 }
 
 function getRacesByNumber(min: number, max: number): RaceType[] {
-  const races = getRacesForYear(new Date().getFullYear());
+  const races = getRacesForYear(data.meetStartDate.getFullYear());
   return races.filter((race) => race.num >= min && race.num <= max);
 }
 

@@ -10,12 +10,15 @@ import List from "@/components/list";
 import { dates } from "@/config/dates";
 import ParagraphLink from "@/components/paragraphLink";
 import Prose from "@/components/prose";
+import { getDateNow } from "@/utils/getDateNow";
 
 export const metadata: Metadata = {
   title: pages.preOrderTShirts.menuLabel,
 };
 
-export default function Page() {
+export default async function Page() {
+  const dateNow = await getDateNow();
+
   return (
     <>
       <PageHeader>
@@ -25,15 +28,14 @@ export default function Page() {
         <p>
           Every year, T-Shirts sell out and some athletes/families miss out on this unique souvenir.
           By pre-ordering T-Shirts for your team, you ensure that everyone gets the size they want
-          without the hassle of waiting in long lines. This year&apos;s T-Shirt is made of technical
-          fabric.
+          without the hassle of waiting in long lines.
         </p>
-        {new Date() > dates.preOrderTShirtsEndDateParts.date ? (
+        {dateNow > dates.preOrderTShirtsEndDateParts.time ? (
           <p>
             The deadline to pre-order T-Shirts has passed. Head to the ASICS booth to purchase them
             in-person.
           </p>
-        ) : new Date() < dates.preOrderTShirtsStartDateParts.date ? (
+        ) : dateNow < dates.preOrderTShirtsStartDateParts.time ? (
           <p>We will publish the pre-order link here closer to the meet.</p>
         ) : (
           <>
@@ -55,7 +57,7 @@ export default function Page() {
           </>
         )}
       </Prose>
-      {new Date() >= dates.preOrderTShirtsStartDateParts.date && (
+      {dateNow >= dates.preOrderTShirtsStartDateParts.time && (
         <div className="pt-10">
           <div className="relative mx-auto aspect-2835/3440 w-64 max-w-full sm:w-96">
             <Image

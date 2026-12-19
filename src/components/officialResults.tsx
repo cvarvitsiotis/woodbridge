@@ -9,6 +9,7 @@ import OfficialResultsSections from "@/components/officialResultsSections";
 import { NoResultsAlert } from "@/components/resultSection";
 import { dates } from "@/config/dates";
 import StyledAlert from "./styledAlert";
+import { useDateNow } from "@/hooks/useDateNow";
 
 const allYears = [...resultYears].reverse().map((year) => year.toString());
 
@@ -50,6 +51,7 @@ export default function OfficialResults({
   children?: ReactNode;
 }) {
   const router = useRouter();
+  const dateNow = useDateNow();
 
   function handleChangeSelectedYear(value: string): void {
     router.push(`${pages.raceResults.path}/${value}`, { scroll: false });
@@ -57,7 +59,8 @@ export default function OfficialResults({
 
   return (
     <>
-      {new Date() >= dates.meetStartDateParts.date &&
+      {dateNow &&
+        dateNow >= dates.meetStartDateParts.time &&
         data.pdfResultEndYear < dates.meetStartDateParts.year && <OfficialResultsAlert />}
 
       <div className="flex items-center justify-center gap-3">

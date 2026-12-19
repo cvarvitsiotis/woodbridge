@@ -9,6 +9,7 @@ import PageHeader from "@/components/pageHeader";
 import ParagraphLink from "@/components/paragraphLink";
 import StyledAlert from "@/components/styledAlert";
 import SectionHeading from "@/components/sectionHeading";
+import { getDateNow } from "@/utils/getDateNow";
 
 export const metadata: Metadata = {
   title: pages.registration.menuLabel,
@@ -53,7 +54,9 @@ function TeamEntryFormLink() {
   );
 }
 
-export default function Page() {
+export default async function Page() {
+  const dateNow = await getDateNow();
+
   return (
     <>
       <PageHeader>
@@ -62,10 +65,10 @@ export default function Page() {
       </PageHeader>
       <div className="flex flex-col justify-center-safe gap-x-20 gap-y-16 pt-4 sm:flex-row sm:pt-8">
         <RegistrationSection step="1" sectionName="Team">
-          {new Date() >= dates.teamRegistrationWaitingListOnlyStartDateParts.date ? (
+          {dateNow >= dates.teamRegistrationWaitingListOnlyStartDateParts.time ? (
             <>
               <p>Team registration is now full.</p>
-              {new Date() < dates.teamRegistrationEndDateParts.date ? (
+              {dateNow < dates.teamRegistrationEndDateParts.time ? (
                 <p>
                   If you wish to be placed on the waiting list, please fill out the{" "}
                   <TeamEntryFormLink />.
@@ -74,7 +77,7 @@ export default function Page() {
                 <p>The waiting list is closed.</p>
               )}
             </>
-          ) : new Date() >= dates.teamRegistrationSaturdayMorningOnlyStartDateParts.date ? (
+          ) : dateNow >= dates.teamRegistrationSaturdayMorningOnlyStartDateParts.time ? (
             <>
               <p>Team registration for the Saturday morning session is still open.</p>
               <p>Friday and Saturday night are now full, but you can join their waiting lists.</p>
@@ -82,7 +85,7 @@ export default function Page() {
                 To proceed, please fill out the <TeamEntryFormLink />.
               </p>
             </>
-          ) : new Date() < dates.teamRegistrationStartDateParts.date ? (
+          ) : dateNow < dates.teamRegistrationStartDateParts.time ? (
             <>
               <p>
                 Team registration opens on{" "}
@@ -104,7 +107,7 @@ export default function Page() {
           sectionName="Athlete"
           alertMessage="You must first register your team, even if you are only running an individual."
         >
-          {new Date() > dates.athleteRegistrationEndDateParts.date ? (
+          {dateNow > dates.athleteRegistrationEndDateParts.time ? (
             <>
               <p>
                 Athlete registration closed on{" "}
@@ -116,13 +119,13 @@ export default function Page() {
             <>
               <p>
                 Athlete registration{" "}
-                {new Date() < dates.athleteRegistrationStartDateParts.date
+                {dateNow < dates.athleteRegistrationStartDateParts.time
                   ? `opens on ${dates.athleteRegistrationStartDateParts.dayDescriptionMonthDayYearLong}`
                   : "is now open"}{" "}
                 at{" "}
                 <ParagraphLink
                   href={
-                    new Date() < dates.athleteRegistrationLinkStartDateParts.date
+                    dateNow < dates.athleteRegistrationLinkStartDateParts.time
                       ? urls.athleticNet.home
                       : urls.athleticNet.athleteRegistration
                   }

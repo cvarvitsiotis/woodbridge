@@ -13,6 +13,7 @@ import DynamicTable, { TableEmptyState } from "./dynamicTable";
 import clsx from "clsx";
 import { dates } from "@/config/dates";
 import { ColumnProps } from "react-aria-components/Table";
+import { useDateNow } from "@/hooks/useDateNow";
 
 const columns: ColumnProps[] = [
   { id: "name", textValue: "School", width: 280, isRowHeader: true },
@@ -26,12 +27,13 @@ const columns: ColumnProps[] = [
 const divisionOptions = [{ num: 0, numRoman: "0", name: "All" }, ...Object.values(divisions)];
 const heatOptions = ["All", ...Object.values(heats)];
 
-const displayDivisionAndVarsityHeat = new Date() >= dates.participatingTeamsUpdateDateParts.date;
-
 export default function ParticipatingTeamsTable() {
   const [divisionFilter, setDivisionFilter] = useState("All");
   const [varsityHeatFilter, setVarsityHeatFilter] = useState("All");
   const [teamFilter, setTeamFilter] = useState("");
+  const dateNow = useDateNow();
+  const displayDivisionAndVarsityHeat =
+    dateNow && dateNow >= dates.participatingTeamsUpdateDateParts.time;
 
   const tableKey = `${divisionFilter}_${varsityHeatFilter}`;
 
@@ -97,7 +99,7 @@ export default function ParticipatingTeamsTable() {
         </div>
       );
     },
-    [teamFilter, divisionFilter, varsityHeatFilter],
+    [teamFilter, divisionFilter, varsityHeatFilter, displayDivisionAndVarsityHeat],
   );
 
   return (

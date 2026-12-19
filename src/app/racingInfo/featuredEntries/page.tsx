@@ -10,19 +10,22 @@ import { getParagraphStyle } from "@/styles/styles";
 import StyledAlert from "@/components/styledAlert";
 import { urls } from "@/config/data";
 import ParagraphLink from "@/components/paragraphLink";
+import { getDateNow } from "@/utils/getDateNow";
 
 export const metadata: Metadata = {
   title: pages.featuredEntries.menuLabel,
 };
 
-export default function Page() {
+export default async function Page() {
+  const dateNow = await getDateNow();
+
   return (
     <>
       <PageHeader>
         <span className="font-bold">Sweepstakes</span> & <span className="font-bold">Rated</span>{" "}
         Entries
       </PageHeader>
-      {new Date() < dates.featuredEntriesPublishDateParts.date ? (
+      {dateNow < dates.featuredEntriesPublishDateParts.time ? (
         <div className={clsx("pt-8 text-center sm:pt-10", getParagraphStyle(true))}>
           <p>Entries will be posted on {dates.featuredEntriesPublishDateParts.monthDayLong}.</p>
         </div>
