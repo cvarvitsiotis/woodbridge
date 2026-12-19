@@ -9,12 +9,15 @@ import List from "@/components/list";
 import { people } from "@/config/data";
 import ParagraphLink from "@/components/paragraphLink";
 import Prose from "@/components/prose";
+import { getDateNow } from "@/utils/getDateNow";
 
 export const metadata: Metadata = {
   title: pages.coachesIntro.menuLabel,
 };
 
-export default function Page() {
+export default async function Page() {
+  const dateNow = await getDateNow();
+
   return (
     <>
       <PageHeader>
@@ -38,7 +41,7 @@ export default function Page() {
           {dates.meetEndDateParts.dayDescriptionLong} night starts at{" "}
           {filteredRaces.saturdayNightNonFeaturedRaces[0]?.time} (Blue and Gold divisions).
         </p>
-        {new Date() >= dates.teamRegistrationWaitingListOnlyStartDateParts.date ? (
+        {dateNow >= dates.teamRegistrationWaitingListOnlyStartDateParts.time ? (
           <p>
             TEAM registration is now FULL for the {dates.meetStartDateParts.year}{" "}
             {siteConfig.woodbridgeCrossCountryClassic}.

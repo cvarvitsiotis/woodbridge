@@ -1,5 +1,6 @@
 import { data } from "@/config/data";
 import { getOrdinal } from "@/utils/number";
+import { getDateParts } from "@/utils/date";
 
 export const dates = getDates();
 
@@ -26,6 +27,7 @@ function getDates() {
   const featuredEntriesPublishDateParts = getDateParts(data.featuredEntriesPublishDate);
   const preOrderTShirtsStartDateParts = getDateParts(data.preOrderTShirtsStartDate);
   const preOrderTShirtsEndDateParts = getDateParts(data.preOrderTShirtsEndDate);
+  const hotelReservationStartDate = getDateParts(data.hotelReservationStartDate);
   const hotelReservationEndDateEmbassySuites = getDateParts(
     data.hotelReservationEndDateEmbassySuites,
   );
@@ -59,6 +61,7 @@ function getDates() {
     featuredEntriesPublishDateParts,
     preOrderTShirtsStartDateParts,
     preOrderTShirtsEndDateParts,
+    hotelReservationStartDate,
     hotelReservationEndDateEmbassySuites,
     hotelReservationEndDateComfortInn,
     hotelReservationEndDateHiltonGardenInn,
@@ -66,32 +69,6 @@ function getDates() {
     entryFeeMailDateParts,
     entryFeeAutoDebitDateParts,
     teamRegistrationCancellationDeadlineDateParts,
-  };
-}
-
-function getDateParts(date: Date) {
-  const [monthShort, monthLong, day, dayDescriptionShort, dayDescriptionLong, year] = [
-    date.toLocaleString("default", { month: "short" }),
-    date.toLocaleString("default", { month: "long" }),
-    date.getDate(),
-    new Intl.DateTimeFormat("en-US", { weekday: "short" }).format(date),
-    new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(date),
-    date.getFullYear(),
-  ];
-
-  return {
-    date,
-    monthShort,
-    monthLong,
-    day,
-    dayDescriptionShort,
-    dayDescriptionLong,
-    year,
-    dayDescriptionMonthDayShort: `${dayDescriptionShort}, ${monthShort} ${day}`,
-    dayDescriptionMonthDayYearShort: `${dayDescriptionShort}, ${monthShort} ${day}, ${year}`,
-    dayDescriptionMonthDayYearLong: `${dayDescriptionLong}, ${monthLong} ${day}, ${year}`,
-    monthDayShort: `${monthShort} ${day}`,
-    monthDayLong: `${monthLong} ${day}`,
   };
 }
 

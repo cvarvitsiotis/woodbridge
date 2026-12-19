@@ -16,21 +16,24 @@ import StyledButton from "@/components/styledButton";
 import Image from "next/image";
 import { getParagraphStyle } from "@/styles/styles";
 import ParagraphLink from "@/components/paragraphLink";
+import { useDateNow } from "@/hooks/useDateNow";
 
 function SingleAlertMessage() {
-  if (new Date().getFullYear() < dates.meetStartDateParts.year) {
+  const dateNow = useDateNow();
+
+  if (!dateNow || dateNow < dates.teamRegistrationStartDateParts.time) {
     return <NextYearRegistrationAlertMessage />;
   }
-  if (new Date() < dates.teamRegistrationSaturdayMorningOnlyStartDateParts.date) {
+  if (dateNow < dates.teamRegistrationSaturdayMorningOnlyStartDateParts.time) {
     return <FullRegistrationAlertMessage />;
   }
-  if (new Date() < dates.teamRegistrationWaitingListOnlyStartDateParts.date) {
+  if (dateNow < dates.teamRegistrationWaitingListOnlyStartDateParts.time) {
     return <SaturdayMorningOnlyRegistrationAlertMessage />;
   }
-  if (new Date() <= dates.preOrderTShirtsEndDateParts.date) {
+  if (dateNow <= dates.preOrderTShirtsEndDateParts.time) {
     return <PreOrderTShirtsAlertMessage />;
   }
-  if (new Date() <= dates.meetEndDateParts.date) {
+  if (dateNow <= dates.meetEndDateParts.time) {
     return <ParkingAndDirectionsAlertMessage />;
   }
   return <ThankYouAlertMessage />;
@@ -187,9 +190,10 @@ function CamelCapClassic({ children }: { children: ReactNode }) {
 }
 
 function CTAButtons() {
-  const isAthleteRegistrationClosed = new Date() > dates.athleteRegistrationEndDateParts.date;
-  const isMeetStarted = new Date() > dates.meetStartDateParts.date;
-  const isMeetEnded = new Date() > dates.meetEndDateParts.date;
+  const dateNow = useDateNow();
+  const isAthleteRegistrationClosed = dateNow && dateNow > dates.athleteRegistrationEndDateParts.time;
+  const isMeetStarted = dateNow && dateNow > dates.meetStartDateParts.time;
+  const isMeetEnded = dateNow && dateNow > dates.meetEndDateParts.time;
 
   return (
     <div

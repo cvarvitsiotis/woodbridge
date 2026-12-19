@@ -6,6 +6,7 @@ import { dates } from "@/config/dates";
 import { getParagraphStyle } from "@/styles/styles";
 import clsx from "clsx";
 import StyledAlert from "@/components/styledAlert";
+import { getDateNow } from "@/utils/getDateNow";
 
 export const metadata: Metadata = {
   title: pages.participatingTeams.menuLabel,
@@ -21,19 +22,21 @@ function AlertMessage() {
   );
 }
 
-export default function Page() {
+export default async function Page() {
+  const dateNow = await getDateNow();
+
   return (
     <>
       <PageHeader>
         Participating <span className="font-bold">Teams</span>
       </PageHeader>
-      {new Date() < dates.participatingTeamsPublishDateParts.date ? (
+      {dateNow < dates.participatingTeamsPublishDateParts.time ? (
         <div className={clsx("pt-8 text-center sm:pt-10", getParagraphStyle(true))}>
-          <p>Teams will be posted on {dates.participatingTeamsPublishDateParts.monthDayLong}.</p>
+          <p>Teams will be posted soon.</p>
         </div>
       ) : (
         <>
-          {new Date() < dates.participatingTeamsUpdateDateParts.date && <AlertMessage />}
+          {dateNow < dates.participatingTeamsUpdateDateParts.time && <AlertMessage />}
           <ParticipatingTeamsTable />
         </>
       )}

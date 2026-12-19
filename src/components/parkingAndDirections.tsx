@@ -535,7 +535,7 @@ function ModalBodyInternal({ instruction }: { instruction: ParkingInstructionTyp
   );
 }
 
-function Alerts() {
+function Alerts({ dateNow }: { dateNow: number }) {
   return (
     <div className="mx-auto max-w-2xl space-y-6 pt-6">
       <div>
@@ -572,7 +572,7 @@ function Alerts() {
               Parking passes <span className="font-bold">must be purchased online</span> prior to
               arriving at the {siteConfig.greatPark}. No parking passes will be sold onsite.
             </p>
-            {new Date() < dates.parkingPassPurchaseDateParts.date && (
+            {dateNow < dates.parkingPassPurchaseDateParts.time && (
               <p>
                 Passes will be available for purchase on this page starting{" "}
                 <span className="font-semibold">
@@ -645,7 +645,7 @@ function SaturdayNightSoldOutModal() {
   );
 }
 
-function ParkingPasses() {
+function ParkingPasses({ dateNow }: { dateNow: number }) {
   return (
     <>
       <SectionHeading className={clsx("pt-6", getSubheaderStyle())}>
@@ -655,13 +655,13 @@ function ParkingPasses() {
         <p>
           All vehicles (including school vans) must purchase a parking pass online for $20 + fee.
         </p>
-        {new Date() < dates.parkingPassPurchaseDateParts.date && (
+        {dateNow < dates.parkingPassPurchaseDateParts.time && (
           <p>
             Return here for the link starting {dates.parkingPassPurchaseDateParts.monthDayLong}.
           </p>
         )}
       </div>
-      {new Date() >= dates.parkingPassPurchaseDateParts.date && (
+      {dateNow >= dates.parkingPassPurchaseDateParts.time && (
         <div className="flex flex-col flex-wrap gap-4 pt-2 pl-6 sm:flex-row sm:gap-6">
           <ParkingLink href={urls.parkingPasses.friday} description="Friday" />
           <ParkingLink href={urls.parkingPasses.saturdayMorning} description="Saturday Morning" />
@@ -673,11 +673,11 @@ function ParkingPasses() {
   );
 }
 
-export default function ParkingAndDirections() {
+export default function ParkingAndDirections({ dateNow }: { dateNow: number }) {
   return (
     <>
-      <Alerts />
-      <ParkingPasses />
+      <Alerts dateNow={dateNow} />
+      <ParkingPasses dateNow={dateNow} />
       <InstructionsSection />
     </>
   );
