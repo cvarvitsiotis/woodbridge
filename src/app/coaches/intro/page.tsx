@@ -8,6 +8,7 @@ import PageHeader from "@/components/pageHeader";
 import List from "@/components/list";
 import { people } from "@/config/data";
 import ParagraphLink from "@/components/paragraphLink";
+import Prose from "@/components/prose";
 
 export const metadata: Metadata = {
   title: pages.coachesIntro.menuLabel,
@@ -19,7 +20,7 @@ export default function Page() {
       <PageHeader>
         <span className="font-bold">Coaches</span> Intro
       </PageHeader>
-      <div className={clsx("space-y-4 pt-10", getParagraphStyle())}>
+      <Prose className={clsx("space-y-4 pt-10", getParagraphStyle())}>
         <p>Dear Cross Country Coaches,</p>
         <p>
           Welcome to the {dates.meetAge}
@@ -114,7 +115,7 @@ export default function Page() {
           <p>{people.louie}</p>
           <p>{siteConfig.woodbridgeHighSchoolCrossCountry}</p>
         </div>
-      </div>
+      </Prose>
     </>
   );
 }

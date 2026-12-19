@@ -8,19 +8,27 @@ export default function ParagraphLink({
   isExternal = false,
   isLargerOnLargerScreen = false,
   isSerif = true,
+  inheritTypography = false,
+  className,
   children,
 }: {
   href: string;
   isExternal?: boolean;
   isLargerOnLargerScreen?: boolean;
   isSerif?: boolean;
+  inheritTypography?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   return (
     <BaseLink
       href={href}
       isExternal={isExternal}
-      className={clsx(getParagraphStyle(isLargerOnLargerScreen, isSerif))}
+      underline
+      className={clsx(
+        !inheritTypography && getParagraphStyle(isLargerOnLargerScreen, isSerif),
+        className,
+      )}
     >
       {children}
     </BaseLink>

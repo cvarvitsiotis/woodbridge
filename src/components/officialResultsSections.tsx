@@ -14,6 +14,7 @@ import BaseLink from "@/components/baseLink";
 import LinkPendingSpinner from "@/components/linkPendingSpinner";
 import { data } from "@/config/data";
 import { pages } from "@/config/site";
+import SectionHeading from "@/components/sectionHeading";
 
 function isHtmlResultYear(selectedYear: number): boolean {
   return selectedYear < data.pdfResultStartYear;
@@ -381,7 +382,9 @@ function hasFeaturedRaces(selectedYear: number): boolean {
 }
 
 export function Subtitle({ children }: { children: ReactNode }) {
-  return <h1 className={clsx("pt-4", getSubheaderStyle())}>{children}</h1>;
+  return (
+    <SectionHeading className={clsx("pt-4", getSubheaderStyle())}>{children}</SectionHeading>
+  );
 }
 
 export default function OfficialResultsSections({ selectedYear }: { selectedYear: number }) {

@@ -1,13 +1,11 @@
 "use client";
 
-import { useState, useEffect, ReactNode } from "react";
+import { ReactNode } from "react";
 import clsx from "clsx";
 import { pageParents, pages, siteConfig } from "@/config/site";
 import { CalendarIcon } from "@/components/icons";
 import { dates } from "@/config/dates";
-import { fontSerif } from "@/styles/fonts";
 import PresentedByAsics from "@/components/presentedByAsics";
-import { useWindowDimensions } from "@/hooks/useWindowDimensions";
 import BaseLink from "@/components/baseLink";
 import ButtonLink from "@/components/buttonLink";
 import StyledAlert from "@/components/styledAlert";
@@ -17,90 +15,73 @@ import { Modal } from "@heroui/react";
 import StyledButton from "@/components/styledButton";
 import Image from "next/image";
 import { getParagraphStyle } from "@/styles/styles";
+import ParagraphLink from "@/components/paragraphLink";
 
-function SingleAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
+function SingleAlertMessage() {
   if (new Date().getFullYear() < dates.meetStartDateParts.year) {
-    return <NextYearRegistrationAlertMessage isScreenShort={isScreenShort} />;
+    return <NextYearRegistrationAlertMessage />;
   }
   if (new Date() < dates.teamRegistrationSaturdayMorningOnlyStartDateParts.date) {
-    return <FullRegistrationAlertMessage isScreenShort={isScreenShort} />;
+    return <FullRegistrationAlertMessage />;
   }
   if (new Date() < dates.teamRegistrationWaitingListOnlyStartDateParts.date) {
-    return <SaturdayMorningOnlyRegistrationAlertMessage isScreenShort={isScreenShort} />;
+    return <SaturdayMorningOnlyRegistrationAlertMessage />;
   }
   if (new Date() <= dates.preOrderTShirtsEndDateParts.date) {
-    return <PreOrderTShirtsAlertMessage isScreenShort={isScreenShort} />;
+    return <PreOrderTShirtsAlertMessage />;
   }
   if (new Date() <= dates.meetEndDateParts.date) {
-    return <ParkingAndDirectionsAlertMessage isScreenShort={isScreenShort} />;
+    return <ParkingAndDirectionsAlertMessage />;
   }
-  return <ThankYouAlertMessage isScreenShort={isScreenShort} />;
+  return <ThankYouAlertMessage />;
 }
 
-function NextYearRegistrationAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
+function NextYearRegistrationAlertMessage() {
   return (
-    <AlertMessage isScreenShort={isScreenShort}>
+    <AlertMessage>
       <div>We&apos;ll see you next Fall on {dates.meetStartToEndDateShort}.</div>
       <div>
-        <AlertMessageLink
-          href={pages.registration.path}
-          isScreenShort={isScreenShort}
-          text="Register"
-        />{" "}
-        early (starting {dates.teamRegistrationStartDateParts.monthDayShort}) as space is limited.
+        <AlertMessageLink href={pages.registration.path} text="Register" /> early (starting{" "}
+        {dates.teamRegistrationStartDateParts.monthDayShort}) as space is limited.
       </div>
     </AlertMessage>
   );
 }
 
-function FullRegistrationAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
+function FullRegistrationAlertMessage() {
   return (
-    <AlertMessage isScreenShort={isScreenShort}>
-      <AlertMessageLink
-        href={pages.registration.path}
-        isScreenShort={isScreenShort}
-        text="Register"
-      />{" "}
-      early (starting {dates.teamRegistrationStartDateParts.monthDayShort}) as space is limited.
+    <AlertMessage>
+      <AlertMessageLink href={pages.registration.path} text="Register" /> early (starting{" "}
+      {dates.teamRegistrationStartDateParts.monthDayShort}) as space is limited.
     </AlertMessage>
   );
 }
 
-function SaturdayMorningOnlyRegistrationAlertMessage({
-  isScreenShort,
-}: {
-  isScreenShort: boolean;
-}) {
+function SaturdayMorningOnlyRegistrationAlertMessage() {
   return (
-    <AlertMessage isScreenShort={isScreenShort}>
-      Registration is almost full.{" "}
-      <AlertMessageLink href={pages.registration.path} isScreenShort={isScreenShort} text="Enter" />{" "}
+    <AlertMessage>
+      Registration is almost full. <AlertMessageLink href={pages.registration.path} text="Enter" />{" "}
       your team soon.
     </AlertMessage>
   );
 }
 
-function PreOrderTShirtsAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
+function PreOrderTShirtsAlertMessage() {
   return (
-    <AlertMessage isScreenShort={isScreenShort}>
+    <AlertMessage>
       Coaches, you can{" "}
-      <AlertMessageLink
-        href={pages.preOrderTShirts.path}
-        isScreenShort={isScreenShort}
-        text="pre-order T-Shirts"
-      />{" "}
-      for your team until {dates.preOrderTShirtsEndDateParts.dayDescriptionMonthDayShort}.
+      <AlertMessageLink href={pages.preOrderTShirts.path} text="pre-order T-Shirts" /> for your team
+      until {dates.preOrderTShirtsEndDateParts.dayDescriptionMonthDayShort}.
     </AlertMessage>
   );
 }
 
-function ParkingAndDirectionsAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
+function ParkingAndDirectionsAlertMessage() {
   return (
-    <AlertMessage isScreenShort={isScreenShort}>
+    <AlertMessage>
       Read about{" "}
       <AlertMessageLink
         href={pages.parkingAndDirections.path}
-        isScreenShort={isScreenShort}
         text={pages.parkingAndDirections.menuLabel}
       />{" "}
       to avoid 30-min gridlock and buy your parking pass.
@@ -108,9 +89,9 @@ function ParkingAndDirectionsAlertMessage({ isScreenShort }: { isScreenShort: bo
   );
 }
 
-function ThankYouAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
+function ThankYouAlertMessage() {
   return (
-    <AlertMessage isScreenShort={isScreenShort}>
+    <AlertMessage>
       Thank you, <span className="font-semibold">runners</span>,{" "}
       <span className="font-semibold">spectators</span>, and{" "}
       <span className="font-semibold">coaches</span> for a great meet. Good luck this season!
@@ -118,18 +99,12 @@ function ThankYouAlertMessage({ isScreenShort }: { isScreenShort: boolean }) {
   );
 }
 
-function AlertMessage({
-  isScreenShort,
-  children,
-}: {
-  isScreenShort: boolean;
-  children: ReactNode;
-}) {
+function AlertMessage({ children }: { children: ReactNode }) {
   return (
     <div
       className={clsx(
         siteConfig.showAmbientVideo && "text-white",
-        siteConfig.showAmbientVideo && !isScreenShort && "md:text-lg",
+        siteConfig.showAmbientVideo && "not-short:md:text-lg",
       )}
     >
       {children}
@@ -137,35 +112,28 @@ function AlertMessage({
   );
 }
 
-function AlertMessageLink({
-  href,
-  isScreenShort,
-  text,
-}: {
-  href: string;
-  isScreenShort: boolean;
-  text: string;
-}) {
+function AlertMessageLink({ href, text }: { href: string; text: string }) {
   return (
-    <BaseLink
+    <ParagraphLink
       href={href}
+      inheritTypography
       className={clsx(
         "font-semibold",
         siteConfig.showAmbientVideo ? "text-white" : "text-warning-soft-foreground",
-        siteConfig.showAmbientVideo && !isScreenShort && "md:text-lg",
+        siteConfig.showAmbientVideo && "not-short:md:text-lg",
       )}
     >
       {text}
-    </BaseLink>
+    </ParagraphLink>
   );
 }
 
-function AlertMessages({ isScreenShort }: { isScreenShort: boolean }) {
+function AlertMessages() {
   return (
     <div className="z-10 mx-auto">
       {siteConfig.showAmbientVideo ? (
         <div className="text-center">
-          <SingleAlertMessage isScreenShort={isScreenShort} />
+          <SingleAlertMessage />
         </div>
       ) : (
         <StyledAlert
@@ -174,7 +142,7 @@ function AlertMessages({ isScreenShort }: { isScreenShort: boolean }) {
           isBaseSize={false}
           className="mt-2 py-2"
         >
-          <SingleAlertMessage isScreenShort={isScreenShort} />
+          <SingleAlertMessage />
         </StyledAlert>
       )}
     </div>
@@ -203,21 +171,14 @@ function AmbientVideo() {
   );
 }
 
-function CamelCapClassic({
-  isScreenShort,
-  children,
-}: {
-  isScreenShort: boolean;
-  children: ReactNode;
-}) {
+function CamelCapClassic({ children }: { children: ReactNode }) {
   return (
     <span
       className={clsx(
         "inline-block",
         siteConfig.showAmbientVideo
-          ? "text-2xl font-semibold tracking-tighter text-white first-letter:text-3xl"
+          ? "text-2xl font-semibold tracking-tighter text-white first-letter:text-3xl not-short:md:text-3xl not-short:md:first-letter:text-4xl"
           : "text-xl font-light first-letter:text-2xl",
-        siteConfig.showAmbientVideo && !isScreenShort && "md:text-3xl md:first-letter:text-4xl",
       )}
     >
       {children}
@@ -225,7 +186,7 @@ function CamelCapClassic({
   );
 }
 
-function CTAButtons({ isScreenShort }: { isScreenShort: boolean }) {
+function CTAButtons() {
   const isAthleteRegistrationClosed = new Date() > dates.athleteRegistrationEndDateParts.date;
   const isMeetStarted = new Date() > dates.meetStartDateParts.date;
   const isMeetEnded = new Date() > dates.meetEndDateParts.date;
@@ -234,7 +195,7 @@ function CTAButtons({ isScreenShort }: { isScreenShort: boolean }) {
     <div
       className={clsx(
         "z-10 flex gap-3",
-        siteConfig.showAmbientVideo ? (isScreenShort ? "mt-20" : "mt-30") : "mt-16 sm:mt-20",
+        siteConfig.showAmbientVideo ? "mt-20 not-short:mt-30" : "mt-16 sm:mt-20",
       )}
     >
       {isMeetStarted ? (
@@ -359,17 +320,9 @@ function YouTubeLink({ videoId, description }: { videoId: string; description: s
 }
 
 export default function Home() {
-  const [mounted, setMounted] = useState(false);
-  const windowDimensions = useWindowDimensions();
-  // eslint-disable-next-line
-  useEffect(() => setMounted(true), []);
-
-  const isScreenShort =
-    mounted && windowDimensions.height !== undefined && windowDimensions.height <= 768;
-
   return (
     <>
-      <AlertMessages isScreenShort={isScreenShort} />
+      <AlertMessages />
 
       {siteConfig.showAmbientVideo && <AmbientVideo />}
 
@@ -383,31 +336,26 @@ export default function Home() {
         <div className="z-10 text-center">
           {!siteConfig.showAmbientVideo && (
             <>
-              <div
-                className={clsx(
-                  "text-4xl font-light tracking-tight md:text-5xl",
-                  fontSerif.className,
-                )}
-              >
+              <div className="font-serif text-4xl font-light tracking-tight md:text-5xl">
                 Kick off the season
               </div>
               <div className="flex w-full items-center justify-center">
                 <span className="absolute mx-auto box-content flex w-fit border bg-linear-to-r from-pink-500 via-indigo-500 to-green-500 bg-clip-text text-center text-5xl font-extrabold tracking-tight text-transparent blur-xl select-none md:text-7xl">
                   Under the Lights
                 </span>
-                <h1 className="relative top-0 flex h-auto w-fit items-center justify-center bg-linear-to-r from-pink-500 via-indigo-500 to-green-500 bg-clip-text py-2 text-center text-5xl font-extrabold tracking-tight text-transparent select-auto md:text-7xl">
+                <div className="relative top-0 flex h-auto w-fit items-center justify-center bg-linear-to-r from-pink-500 via-indigo-500 to-green-500 bg-clip-text py-2 text-center text-5xl font-extrabold tracking-tight text-transparent select-auto md:text-7xl">
                   Under the Lights
-                </h1>
+                </div>
               </div>
             </>
           )}
           <div
             className={clsx(
-              fontSerif.className,
+              "font-serif",
               siteConfig.showAmbientVideo
                 ? "text-6xl/12 font-medium tracking-tighter text-yellow-100"
                 : "pt-2 text-4xl font-light tracking-tight md:text-5xl",
-              siteConfig.showAmbientVideo && !isScreenShort && "md:text-7xl/14",
+              siteConfig.showAmbientVideo && "not-short:md:text-7xl/14",
             )}
           >
             The road to championships
@@ -418,52 +366,46 @@ export default function Home() {
           className={clsx(
             "z-10",
             siteConfig.showAmbientVideo ? "mt-20" : "mt-10 space-y-1",
-            siteConfig.showAmbientVideo && !isScreenShort && "sm:mt-30",
+            siteConfig.showAmbientVideo && "not-short:sm:mt-30",
           )}
         >
-          <div
+          <h1
             className={clsx(
               "flex flex-col items-center -space-y-1",
               siteConfig.showAmbientVideo &&
-                (isScreenShort ? "md:flex-row md:items-baseline" : "lg:flex-row lg:items-baseline"),
+                "short:md:flex-row short:md:items-baseline not-short:lg:flex-row not-short:lg:items-baseline",
             )}
           >
             <div
               className={clsx(
                 siteConfig.showAmbientVideo
                   ? "text-5xl font-black tracking-tight text-rose-300"
-                  : "text-3xl font-bold tracking-tighter text-sky-950",
-                siteConfig.showAmbientVideo && !isScreenShort && "md:text-6xl",
+                  : "text-3xl font-bold tracking-tighter text-indigo-950",
+                siteConfig.showAmbientVideo && "not-short:md:text-6xl",
               )}
             >
               {siteConfig.woodbridge}
             </div>
             <div>
               <span className="hidden sm:inline">&nbsp;</span>
-              <CamelCapClassic isScreenShort={isScreenShort}>CROSS</CamelCapClassic>{" "}
-              <CamelCapClassic isScreenShort={isScreenShort}>COUNTRY</CamelCapClassic>{" "}
-              <CamelCapClassic isScreenShort={isScreenShort}>CLASSIC</CamelCapClassic>
+              <CamelCapClassic>CROSS</CamelCapClassic> <CamelCapClassic>COUNTRY</CamelCapClassic>{" "}
+              <CamelCapClassic>CLASSIC</CamelCapClassic>
             </div>
-          </div>
+          </h1>
 
           <div className={clsx(!siteConfig.showAmbientVideo && "mt-3")}>
-            <PresentedByAsics
-              isHomePage={siteConfig.showAmbientVideo}
-              isScreenShort={isScreenShort}
-            />
+            <PresentedByAsics isHomePage={siteConfig.showAmbientVideo} />
           </div>
         </div>
 
-        <CTAButtons isScreenShort={isScreenShort} />
+        <CTAButtons />
 
         <div
           className={clsx(
             "flex flex-col items-center",
             siteConfig.showAmbientVideo
-              ? "mt-8 text-lg font-semibold text-white"
+              ? "mt-8 text-lg font-semibold text-white short:mb-8 not-short:md:text-xl"
               : "mt-12 text-zinc-600 md:mt-20",
-            siteConfig.showAmbientVideo && !isScreenShort && "md:text-xl",
-            siteConfig.showAmbientVideo && isScreenShort && "mb-8",
           )}
         >
           <p>

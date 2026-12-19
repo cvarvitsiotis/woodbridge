@@ -7,6 +7,7 @@ import List from "@/components/list";
 import { people } from "@/config/data";
 import ParagraphLink from "@/components/paragraphLink";
 import { dates } from "@/config/dates";
+import Prose from "@/components/prose";
 
 export const metadata: Metadata = {
   title: pages.raceDayInfo.menuLabel,
@@ -18,7 +19,7 @@ export default function Page() {
       <PageHeader>
         <span className="font-bold">Race Day</span> Info
       </PageHeader>
-      <div className={clsx("space-y-4 pt-10", getParagraphStyle())}>
+      <Prose className={clsx("space-y-4 pt-10", getParagraphStyle())}>
         <p>
           Thank you for attending the {dates.meetAge}
           <sup>{dates.meetAgeOrdinal}</sup> Annual {siteConfig.woodbridgeCrossCountryClassic} (
@@ -95,7 +96,7 @@ export default function Page() {
           <p>{people.louie}</p>
           <p>{siteConfig.woodbridgeHighSchoolCrossCountry}</p>
         </div>
-      </div>
+      </Prose>
     </>
   );
 }

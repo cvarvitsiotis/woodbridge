@@ -10,8 +10,10 @@ export default function BaseLink({
   scroll,
   className,
   accentColor,
+  underline,
   applyBaseLinkStyle = true,
   onClick,
+  "aria-label": ariaLabel,
   children,
 }: {
   href: string;
@@ -20,8 +22,10 @@ export default function BaseLink({
   scroll?: boolean;
   className?: string;
   accentColor?: boolean;
+  underline?: boolean;
   applyBaseLinkStyle?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
+  "aria-label"?: string;
   children: ReactNode;
 }) {
   return (
@@ -30,8 +34,9 @@ export default function BaseLink({
       prefetch={prefetch}
       scroll={scroll}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
-      className={clsx(applyBaseLinkStyle && getBaseLinkStyle(accentColor), className)}
+      className={clsx(applyBaseLinkStyle && getBaseLinkStyle(accentColor, underline), className)}
       onClick={onClick}
+      aria-label={ariaLabel}
     >
       {children}
     </NextLink>

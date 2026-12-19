@@ -12,6 +12,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { dates } from "@/config/dates";
 import { getPageGutterStyle } from "@/styles/styles";
 import clsx from "clsx";
+import { fontSans, fontSerif } from "@/styles/fonts";
 
 const verticalStackStyle = "flex flex-col space-y-3 sm:space-y-4";
 
@@ -32,21 +33,21 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html suppressHydrationWarning lang="en">
+    <html
+      className={clsx(fontSans.variable, fontSerif.variable)}
+      suppressHydrationWarning
+      lang="en"
+    >
       <head />
       <Body>
         <Providers>
           <div className={clsx("relative min-h-dvh items-center", verticalStackStyle)}>
             <Navbar />
-            <div
-              className={clsx("w-full grow items-center", verticalStackStyle, getPageGutterStyle())}
-            >
-              <main className={clsx("container grow", verticalStackStyle)}>
-                <BreadcrumbsAndSponsor />
-                <div className="flex grow flex-col space-y-4">{children}</div>
-              </main>
-              <Footer />
-            </div>
+            <main className={clsx("grow items-center", verticalStackStyle, getPageGutterStyle())}>
+              <BreadcrumbsAndSponsor />
+              <div className="flex w-full grow flex-col space-y-4">{children}</div>
+            </main>
+            <Footer />
           </div>
         </Providers>
         <Analytics />

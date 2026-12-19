@@ -1,7 +1,6 @@
 "use client";
 
 import { Dropdown, Button, Label } from "@heroui/react";
-import { usePathname } from "next/navigation";
 
 import {
   ChevronDown,
@@ -70,16 +69,20 @@ function NavbarDropdownTrigger({
   isMenu,
   pageParent,
   isHomePage,
+  isActive,
 }: {
   isMenu: boolean;
   pageParent: string;
   isHomePage: boolean;
+  isActive: boolean;
 }) {
   return (
     <Button
       className={clsx(
         "bg-transparent p-0 text-lg font-normal",
-        isHomePage && !isMenu && siteConfig.showAmbientVideo && "text-white",
+        isHomePage && !isMenu && siteConfig.showAmbientVideo
+          ? "text-white"
+          : isActive && "text-accent",
       )}
       variant="ghost"
     >
@@ -90,24 +93,30 @@ function NavbarDropdownTrigger({
 }
 
 export default function NavbarDropdown({
+  pathname,
   isMenu,
   pageParent,
   pageItems,
   onAction,
 }: {
+  pathname: string;
   isMenu: boolean;
   pageParent: string;
   pageItems: PageType[];
   onAction: () => void;
 }) {
-  const pathname = usePathname();
-
   const isHomePage = pathname === pages.home.path;
+  const isActive = pageItems.some((page) => isCurrentPage(page, pathname));
 
   return (
     <li>
       <Dropdown>
-        <NavbarDropdownTrigger isMenu={isMenu} pageParent={pageParent} isHomePage={isHomePage} />
+        <NavbarDropdownTrigger
+          isMenu={isMenu}
+          pageParent={pageParent}
+          isHomePage={isHomePage}
+          isActive={isActive}
+        />
         <Dropdown.Popover className="max-w-full bg-surface">
           <Dropdown.Menu onAction={onAction}>
             {pageItems.map((page) => (

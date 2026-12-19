@@ -9,7 +9,7 @@ import { featuredIndividuals } from "@/config/featuredIndividuals";
 import { getParagraphStyle } from "@/styles/styles";
 import StyledAlert from "@/components/styledAlert";
 import { urls } from "@/config/data";
-import BaseLink from "@/components/baseLink";
+import ParagraphLink from "@/components/paragraphLink";
 
 export const metadata: Metadata = {
   title: pages.featuredEntries.menuLabel,
@@ -42,21 +42,23 @@ export default function Page() {
               <p>Want to know about the selection process?</p>
               <p>
                 Rich Gonzalez of PrepCalTrack explains his methodology and previews the field in{" "}
-                <BaseLink
+                <ParagraphLink
                   isExternal
                   href={urls.other.featuredEntriesVideo}
+                  inheritTypography
                   className={clsx("font-bold", "text-warning-soft-foreground")}
                 >
                   this video
-                </BaseLink>{" "}
+                </ParagraphLink>{" "}
                 and{" "}
-                <BaseLink
+                <ParagraphLink
                   isExternal
                   href={urls.other.featuredEntriesArticle}
+                  inheritTypography
                   className={clsx("font-bold", "text-warning-soft-foreground")}
                 >
                   this article
-                </BaseLink>
+                </ParagraphLink>
                 .
               </p>
             </StyledAlert>

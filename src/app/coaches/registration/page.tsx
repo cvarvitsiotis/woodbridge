@@ -8,6 +8,7 @@ import { getParagraphStyle } from "@/styles/styles";
 import PageHeader from "@/components/pageHeader";
 import ParagraphLink from "@/components/paragraphLink";
 import StyledAlert from "@/components/styledAlert";
+import SectionHeading from "@/components/sectionHeading";
 
 export const metadata: Metadata = {
   title: pages.registration.menuLabel,
@@ -26,10 +27,10 @@ function RegistrationSection({
 }) {
   return (
     <div className="flex-1">
-      <PageHeader>
+      <SectionHeading className="pt-4 text-center text-2xl font-extralight sm:pt-7 sm:text-3xl">
         <span className="font-light text-indigo-600">Step {step}:</span>{" "}
-        <span className="font-bold">{sectionName}</span> Registration
-      </PageHeader>
+        <span className="font-bold">{sectionName}</span>
+      </SectionHeading>
       <div className="space-y-6 pt-8 sm:pt-10">
         {alertMessage && (
           <div className="mx-auto max-w-md">
@@ -55,6 +56,10 @@ function TeamEntryFormLink() {
 export default function Page() {
   return (
     <>
+      <PageHeader>
+        <span className="font-bold">Team</span> & <span className="font-bold">Athlete</span>{" "}
+        Registration
+      </PageHeader>
       <div className="flex flex-col justify-center-safe gap-x-20 gap-y-16 pt-4 sm:flex-row sm:pt-8">
         <RegistrationSection step="1" sectionName="Team">
           {new Date() >= dates.teamRegistrationWaitingListOnlyStartDateParts.date ? (

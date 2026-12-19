@@ -6,7 +6,7 @@ import clsx from "clsx";
 
 import NavbarDropdown from "@/components/navbarDropdown";
 
-import { pages, pageParents, siteConfig } from "@/config/site";
+import { isCurrentPage, pages, pageParents, siteConfig } from "@/config/site";
 import { XIcon, InstagramIcon, MenuLogo } from "@/components/icons";
 import { urls } from "@/config/data";
 import BaseLink from "@/components/baseLink";
@@ -49,6 +49,7 @@ function Menus({
   return (
     <>
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.coaches}
         pageItems={[
@@ -61,6 +62,7 @@ function Menus({
         onAction={handleMenuAction}
       />
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.racingInfo}
         pageItems={[
@@ -73,6 +75,7 @@ function Menus({
         onAction={handleMenuAction}
       />
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.generalInfo}
         pageItems={[
@@ -85,6 +88,7 @@ function Menus({
         onAction={handleMenuAction}
       />
       <NavbarDropdown
+        pathname={pathname}
         isMenu={isMenu}
         pageParent={pageParents.results}
         pageItems={[pages.raceResults, pages.allTimeLists]}
@@ -98,7 +102,7 @@ function Menus({
             isMenu && "h-10",
             isHomePage && !isMenu && siteConfig.showAmbientVideo
               ? "text-white"
-              : pathname === pages.contact.path
+              : isCurrentPage(pages.contact, pathname)
                 ? "text-accent"
                 : "text-foreground",
           )}
@@ -115,12 +119,12 @@ function Menus({
 function SocialsLinks({ isHomePage }: { isHomePage: boolean }) {
   return (
     <div className="flex gap-6">
-      <BaseLink isExternal href={urls.socials.twitter}>
+      <BaseLink isExternal href={urls.socials.twitter} aria-label="Find Woodbridge on X">
         <XIcon
           className={isHomePage && siteConfig.showAmbientVideo ? "text-white" : "text-zinc-500"}
         />
       </BaseLink>
-      <BaseLink isExternal href={urls.socials.instagram}>
+      <BaseLink isExternal href={urls.socials.instagram} aria-label="Find Woodbridge on Instagram">
         <InstagramIcon
           className={isHomePage && siteConfig.showAmbientVideo ? "text-white" : "text-zinc-500"}
         />
@@ -132,6 +136,7 @@ function SocialsLinks({ isHomePage }: { isHomePage: boolean }) {
 function MenuToggleButton({ isHomePage, onClick }: { isHomePage: boolean; onClick: () => void }) {
   return (
     <button
+      aria-label="Open navigation menu"
       onClick={onClick}
       className={clsx(
         "lg:hidden",
@@ -182,7 +187,7 @@ function Menu({
               </ul>
             </Drawer.Body>
             <Drawer.Footer className="justify-start">
-              <PresentedByAsics isFooter isMenu />
+              <PresentedByAsics isMenuFooter />
             </Drawer.Footer>
           </Drawer.Dialog>
         </Drawer.Content>
@@ -219,7 +224,6 @@ export function Navbar() {
     <nav
       className={clsx(
         "sticky top-0 z-40 w-full bg-transparent transition-transform duration-500",
-        getPageGutterStyle(),
         isBlurred && "backdrop-blur-lg",
         shouldHideOnScroll && !isVisible && "-translate-y-full",
         isBordered &&
@@ -228,7 +232,9 @@ export function Navbar() {
             : "border-b border-neutral-900/15"),
       )}
     >
-      <header className="mx-auto flex h-16 max-w-384 items-center justify-between gap-4">
+      <header
+        className={clsx("flex h-16 items-center justify-between gap-4", getPageGutterStyle())}
+      >
         <BrandLink isHomePage={isHomePage} isMenu={false} />
         <ul className="ml-2 hidden basis-1/5 items-center gap-4 lg:flex lg:basis-full">
           <Menus

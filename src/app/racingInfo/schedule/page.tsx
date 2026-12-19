@@ -6,7 +6,6 @@ import RacesTable from "@/components/racesTable";
 import PageHeader from "@/components/pageHeader";
 import clsx from "clsx";
 import { getParagraphStyle } from "@/styles/styles";
-import { fontSerif } from "@/styles/fonts";
 
 export const metadata: Metadata = {
   title: pages.schedule.menuLabel,
@@ -23,11 +22,7 @@ function DayHeader({ date }: { date: string }) {
 }
 
 function FeaturedTableHeader() {
-  return (
-    <div className={clsx("text-center text-2xl font-medium", fontSerif.className)}>
-      Featured Races
-    </div>
-  );
+  return <div className="text-center font-serif text-2xl font-medium">Featured Races</div>;
 }
 
 export default function Page() {

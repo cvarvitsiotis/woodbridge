@@ -1,5 +1,4 @@
 import clsx from "clsx";
-import { fontSerif } from "@/styles/fonts";
 import { linkVariants } from "@heroui/styles";
 
 export function getParagraphStyle(
@@ -17,7 +16,7 @@ export function getParagraphStyle(
     isSerif ? "font-normal" : "font-light",
     sizeOnSmallerScreen,
     sizeOnLargerScreen,
-    isSerif && fontSerif.className,
+    isSerif && "font-serif",
   );
 }
 
@@ -26,11 +25,16 @@ export function getSubheaderStyle() {
 }
 
 export function getPageGutterStyle() {
-  return "px-3 sm:px-6";
+  return "mx-auto w-full max-w-384 px-3 sm:px-6";
 }
 
-export function getBaseLinkStyle(accentColor: boolean = true) {
+export function getBaseLinkStyle(accentColor: boolean = true, underline: boolean = false) {
   const linkSlots = linkVariants();
 
-  return clsx(linkSlots.base(), "no-underline hover:opacity-80", accentColor && "text-accent");
+  return clsx(
+    linkSlots.base(),
+    underline ? "underline underline-offset-4" : "no-underline",
+    "hover:opacity-80",
+    accentColor && "text-accent",
+  );
 }
