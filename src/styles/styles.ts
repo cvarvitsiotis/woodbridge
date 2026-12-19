@@ -25,7 +25,7 @@ export function getSubheaderStyle() {
 }
 
 export function getPageGutterStyle() {
-  return "px-3 sm:px-6";
+  return "mx-auto w-full max-w-384 px-3 sm:px-6";
 }
 
 export function getBaseLinkStyle(accentColor: boolean = true, underline: boolean = false) {

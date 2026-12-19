@@ -56,11 +56,7 @@ export default function Page() {
         Our partners make this great meet possible.
       </p>
       <div className="mx-auto max-w-xl">
-        <Sponsor
-          url={urls.partners.asics}
-          motto="sound mind, sound body"
-          ariaLabel="ASICS"
-        >
+        <Sponsor url={urls.partners.asics} motto="sound mind, sound body" ariaLabel="ASICS">
           <AsicsLogo height="h-16" />
         </Sponsor>
         <Sponsor
@@ -77,7 +73,7 @@ export default function Page() {
           motto="Measure the moment"
           ariaLabel="Irvine Timing"
         >
-          <div className="relative aspect-350/350 h-32 contrast-75">
+          <div className="relative aspect-350/350 h-32 contrast-90">
             <Image fill src={irvineTiming} quality={100} alt="" />
           </div>
         </Sponsor>

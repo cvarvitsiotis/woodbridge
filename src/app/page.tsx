@@ -380,7 +380,7 @@ export default function Home() {
               className={clsx(
                 siteConfig.showAmbientVideo
                   ? "text-5xl font-black tracking-tight text-rose-300"
-                  : "text-3xl font-bold tracking-tighter text-sky-950",
+                  : "text-3xl font-bold tracking-tighter text-indigo-950",
                 siteConfig.showAmbientVideo && "not-short:md:text-6xl",
               )}
             >

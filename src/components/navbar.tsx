@@ -187,7 +187,7 @@ function Menu({
               </ul>
             </Drawer.Body>
             <Drawer.Footer className="justify-start">
-              <PresentedByAsics isFooter isMenu />
+              <PresentedByAsics isMenuFooter />
             </Drawer.Footer>
           </Drawer.Dialog>
         </Drawer.Content>
@@ -224,7 +224,6 @@ export function Navbar() {
     <nav
       className={clsx(
         "sticky top-0 z-40 w-full bg-transparent transition-transform duration-500",
-        getPageGutterStyle(),
         isBlurred && "backdrop-blur-lg",
         shouldHideOnScroll && !isVisible && "-translate-y-full",
         isBordered &&
@@ -233,7 +232,9 @@ export function Navbar() {
             : "border-b border-neutral-900/15"),
       )}
     >
-      <header className="mx-auto flex h-16 max-w-384 items-center justify-between gap-4">
+      <header
+        className={clsx("flex h-16 items-center justify-between gap-4", getPageGutterStyle())}
+      >
         <BrandLink isHomePage={isHomePage} isMenu={false} />
         <ul className="ml-2 hidden basis-1/5 items-center gap-4 lg:flex lg:basis-full">
           <Menus

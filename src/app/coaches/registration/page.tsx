@@ -57,8 +57,8 @@ export default function Page() {
   return (
     <>
       <PageHeader>
-        <span className="font-bold">Team</span> &{" "}
-        <span className="font-bold">Athlete</span> Registration
+        <span className="font-bold">Team</span> & <span className="font-bold">Athlete</span>{" "}
+        Registration
       </PageHeader>
       <div className="flex flex-col justify-center-safe gap-x-20 gap-y-16 pt-4 sm:flex-row sm:pt-8">
         <RegistrationSection step="1" sectionName="Team">
