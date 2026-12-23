@@ -11,7 +11,7 @@ export const data = {
   athleteRegistrationLinkStartDate: new Date(2027, 6, 29, 0, 0, 0),
   athleteRegistrationStartDate: new Date(2027, 7, 1, 0, 0, 0),
   athleteRegistrationEndDate: new Date(2027, 8, 3, 23, 59, 59),
-  participatingTeamsPublishDate: new Date(2027, 4, 9, 0, 0, 0),
+  participatingTeamsPublishDate: new Date(2026, 11, 22, 0, 0, 0),
   participatingTeamsUpdateDate: new Date(2027, 6, 14, 0, 0, 0),
   featuredEntriesPublishDate: new Date(2027, 8, 1, 0, 0, 0),
   preOrderTShirtsStartDate: new Date(2027, 7, 14, 0, 0, 0),
