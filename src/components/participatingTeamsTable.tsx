@@ -1,6 +1,5 @@
 "use client";
 
-import { participatingTeams } from "@/config/participatingTeams";
 import { Table } from "@heroui/react";
 import Divisions from "@/components/divisions";
 import { divisions, heats } from "@/config/races";
@@ -14,6 +13,7 @@ import clsx from "clsx";
 import { dates } from "@/config/dates";
 import { ColumnProps } from "react-aria-components/Table";
 import { useDateNow } from "@/hooks/useDateNow";
+import { ParticipatingTeamType } from "@/types";
 
 const columns: ColumnProps[] = [
   { id: "name", textValue: "School", width: 280, isRowHeader: true },
@@ -27,7 +27,22 @@ const columns: ColumnProps[] = [
 const divisionOptions = [{ num: 0, numRoman: "0", name: "All" }, ...Object.values(divisions)];
 const heatOptions = ["All", ...Object.values(heats)];
 
-export default function ParticipatingTeamsTable() {
+function TeamName({ team }: { team: ParticipatingTeamType }) {
+  return (
+    <>
+      {team.name}
+      {(team.registrationStatus === "Waitlist" || team.registrationStatus === "Pending Review") && (
+        <span
+          className={team.registrationStatus === "Waitlist" ? "text-violet-700" : "text-rose-700"}
+        >
+          {` (${team.registrationStatus})`}
+        </span>
+      )}
+    </>
+  );
+}
+
+export default function ParticipatingTeamsTable({ teams }: { teams: ParticipatingTeamType[] }) {
   const [divisionFilter, setDivisionFilter] = useState("All");
   const [varsityHeatFilter, setVarsityHeatFilter] = useState("All");
   const [teamFilter, setTeamFilter] = useState("");
@@ -35,11 +50,11 @@ export default function ParticipatingTeamsTable() {
   const displayDivisionAndVarsityHeat =
     dateNow && dateNow >= dates.participatingTeamsUpdateDateParts.time;
 
-  const tableKey = `${divisionFilter}_${varsityHeatFilter}`;
+  const tableKey = `${divisionFilter}_${varsityHeatFilter}_${displayDivisionAndVarsityHeat}`;
 
   const filteredItems = useMemo(
     function () {
-      let filteredTeams = [...participatingTeams];
+      let filteredTeams = [...teams];
 
       if (divisionFilter !== "All") {
         filteredTeams = filteredTeams.filter((team) => team.division?.name === divisionFilter);
@@ -57,7 +72,7 @@ export default function ParticipatingTeamsTable() {
 
       return filteredTeams;
     },
-    [divisionFilter, varsityHeatFilter, teamFilter],
+    [teams, divisionFilter, varsityHeatFilter, teamFilter],
   );
 
   const topContent = useMemo(
@@ -116,7 +131,9 @@ export default function ParticipatingTeamsTable() {
       <Table.Body items={filteredItems} renderEmptyState={() => <TableEmptyState />}>
         {(item) => (
           <Table.Row id={item.id}>
-            <StyledTableCell className="truncate">{item.name}</StyledTableCell>
+            <StyledTableCell className="truncate">
+              <TeamName team={item} />
+            </StyledTableCell>
             <StyledTableCell>{item.raceDay}</StyledTableCell>
             {displayDivisionAndVarsityHeat && (
               <>
