@@ -51,11 +51,13 @@ function ParticipatingTeamsPage({ children }: { children: ReactNode }) {
 export default async function Page() {
   const dateNow = await getDateNow();
 
-  if (dateNow < dates.participatingTeamsPublishDateParts.time) {
+  if (dateNow < dates.teamRegistrationStartDateParts.time) {
     return (
       <ParticipatingTeamsPage>
         <div className={clsx("pt-8 text-center sm:pt-10", getParagraphStyle(true))}>
-          <p>Teams will be posted soon.</p>
+          <p>
+            No teams yet. Registration opens on {dates.teamRegistrationStartDateParts.monthDayLong}.
+          </p>
         </div>
       </ParticipatingTeamsPage>
     );

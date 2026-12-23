@@ -22,7 +22,6 @@ function getDates() {
   const athleteRegistrationStartDateParts = getDateParts(data.athleteRegistrationStartDate);
   const athleteRegistrationLinkStartDateParts = getDateParts(data.athleteRegistrationLinkStartDate);
   const athleteRegistrationEndDateParts = getDateParts(data.athleteRegistrationEndDate);
-  const participatingTeamsPublishDateParts = getDateParts(data.participatingTeamsPublishDate);
   const participatingTeamsUpdateDateParts = getDateParts(data.participatingTeamsUpdateDate);
   const featuredEntriesPublishDateParts = getDateParts(data.featuredEntriesPublishDate);
   const preOrderTShirtsStartDateParts = getDateParts(data.preOrderTShirtsStartDate);
@@ -56,7 +55,6 @@ function getDates() {
     athleteRegistrationStartDateParts,
     athleteRegistrationLinkStartDateParts,
     athleteRegistrationEndDateParts,
-    participatingTeamsPublishDateParts,
     participatingTeamsUpdateDateParts,
     featuredEntriesPublishDateParts,
     preOrderTShirtsStartDateParts,
