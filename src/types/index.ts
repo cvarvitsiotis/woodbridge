@@ -52,8 +52,14 @@ export interface ParticipatingTeamType {
   raceDay: string;
   division?: DivisionType;
   varsityHeat?: string;
+  registrationStatus?: "Accepted" | "Waitlist" | "Pending Review";
   city: string;
   state: string;
+}
+
+export interface ParticipatingTeamsData {
+  teams: ParticipatingTeamType[];
+  warning: string | null;
 }
 
 export interface FeaturedTeamType {

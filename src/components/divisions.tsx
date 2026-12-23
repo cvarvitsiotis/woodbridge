@@ -1,7 +1,7 @@
 import { divisions } from "@/config/races";
 import { DivisionType } from "@/types";
 
-export function getDivisionColor(division: DivisionType): string {
+function getDivisionColor(division: DivisionType): string {
   switch (division?.num) {
     case divisions.one.num:
       return "text-blue-600";
@@ -18,7 +18,7 @@ export function getDivisionColor(division: DivisionType): string {
   }
 }
 
-export function Division({ division }: { division: DivisionType }) {
+function Division({ division }: { division: DivisionType }) {
   const divisionColor = getDivisionColor(division);
   return <span className={divisionColor}>{division.name}</span>;
 }
