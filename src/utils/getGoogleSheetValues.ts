@@ -14,15 +14,17 @@ export function requiredEnvironmentVariable(name: string): string {
   return value;
 }
 
-function getSpreadsheetId(): string {
-  const reference = requiredEnvironmentVariable("GOOGLE_SHEETS_SPREADSHEET_ID");
+function getSpreadsheetId(reference: string): string {
   const match = reference.match(/\/spreadsheets\/d\/([^/?#]+)/);
 
   return match ? decodeURIComponent(match[1]) : reference;
 }
 
-export async function getGoogleSheetValues(range: string): Promise<unknown> {
-  const spreadsheetId = encodeURIComponent(getSpreadsheetId());
+export async function getGoogleSheetValues(
+  spreadsheetIdOrUrl: string,
+  range: string,
+): Promise<unknown> {
+  const spreadsheetId = encodeURIComponent(getSpreadsheetId(spreadsheetIdOrUrl));
   const apiKey = requiredEnvironmentVariable("GOOGLE_SHEETS_API_KEY");
   const url = new URL(
     `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(range)}`,

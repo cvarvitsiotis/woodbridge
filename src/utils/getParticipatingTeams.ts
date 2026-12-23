@@ -3,6 +3,10 @@ import "server-only";
 import { divisions, heats } from "@/config/races";
 import { ParticipatingTeamsData, ParticipatingTeamType } from "@/types";
 import { getDateParts } from "@/utils/date";
+import { getGoogleSheetValues } from "@/utils/getGoogleSheetValues";
+
+const spreadsheetId = "10LCTg90w9AgaT989VjtCi0jMis6uuxtNxJhG_Pb5Pik";
+const range = "Data!A:F";
 
 const fieldHeaders = {
   status: "Status",
@@ -21,10 +25,6 @@ let lastSuccessfulData:
       retrievedAt: Date;
     }
   | undefined;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 function normalizeHeader(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -198,53 +198,9 @@ function parseParticipatingTeamRows(values: unknown): ParticipatingTeamType[] {
   return teams.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function requiredEnvironmentVariable(name: string): string {
-  const value = process.env[name]?.trim();
-
-  if (!value) {
-    throw new Error(`${name} is not configured.`);
-  }
-
-  return value;
-}
-
-function getSpreadsheetId(): string {
-  const reference = requiredEnvironmentVariable("GOOGLE_SHEETS_SPREADSHEET_ID");
-  const match = reference.match(/\/spreadsheets\/d\/([^/?#]+)/);
-
-  return match ? decodeURIComponent(match[1]) : reference;
-}
-
-async function getGoogleSheetValues(): Promise<unknown> {
-  const spreadsheetId = encodeURIComponent(getSpreadsheetId());
-  const range = encodeURIComponent(requiredEnvironmentVariable("GOOGLE_SHEETS_RANGE"));
-  const apiKey = requiredEnvironmentVariable("GOOGLE_SHEETS_API_KEY");
-  const url = new URL(
-    `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}`,
-  );
-
-  url.searchParams.set("key", apiKey);
-  url.searchParams.set("majorDimension", "ROWS");
-  url.searchParams.set("valueRenderOption", "FORMATTED_VALUE");
-
-  const response = await fetch(url, { cache: "no-store" });
-
-  if (!response.ok) {
-    throw new Error(`Google Sheets request failed with status ${response.status}.`);
-  }
-
-  const payload: unknown = await response.json();
-
-  if (!isRecord(payload) || (payload.values !== undefined && !Array.isArray(payload.values))) {
-    throw new Error("Google Sheets returned an invalid values response.");
-  }
-
-  return payload.values ?? [];
-}
-
 export async function getParticipatingTeams(): Promise<ParticipatingTeamsData> {
   try {
-    const teams = parseParticipatingTeamRows(await getGoogleSheetValues());
+    const teams = parseParticipatingTeamRows(await getGoogleSheetValues(spreadsheetId, range));
 
     lastSuccessfulData = { teams, retrievedAt: new Date() };
 

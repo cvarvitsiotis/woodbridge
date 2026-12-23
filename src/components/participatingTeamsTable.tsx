@@ -33,7 +33,7 @@ function TeamName({ team }: { team: ParticipatingTeamType }) {
       {team.name}
       {(team.registrationStatus === "Waitlist" || team.registrationStatus === "Pending Review") && (
         <span
-          className={team.registrationStatus === "Waitlist" ? "text-violet-700" : "text-rose-700"}
+          className={team.registrationStatus === "Waitlist" ? "text-rose-700" : "text-violet-700"}
         >
           {` (${team.registrationStatus})`}
         </span>
