@@ -1,6 +1,6 @@
 import { data } from "@/config/data";
 import { getOrdinal } from "@/utils/number";
-import { getDateParts } from "@/utils/date";
+import { addPacificDays, getDateParts, withPacificTime } from "@/utils/date";
 
 export const dates = getDates();
 
@@ -71,26 +71,17 @@ function getDates() {
 }
 
 function getMeetEndDate(): Date {
-  const meetEndDate = new Date(data.meetStartDate);
-  meetEndDate.setDate(meetEndDate.getDate() + 1);
-  meetEndDate.setHours(23, 59, 59);
-  return meetEndDate;
+  return withPacificTime(addPacificDays(data.meetStartDate, 1), 23, 59, 59);
 }
 
 function getEntryFeeMailDate(): Date {
-  const entryFeeMailDate = new Date(data.meetStartDate);
-  entryFeeMailDate.setDate(entryFeeMailDate.getDate() - 15);
-  return entryFeeMailDate;
+  return addPacificDays(data.meetStartDate, -15);
 }
 
 function getEntryFeeAutoDebitDate(): Date {
-  const entryFeeAutoDebitDate = getMeetEndDate();
-  entryFeeAutoDebitDate.setDate(entryFeeAutoDebitDate.getDate() + 3);
-  return entryFeeAutoDebitDate;
+  return addPacificDays(getMeetEndDate(), 3);
 }
 
 function getTeamRegistrationCancellationDeadlineDateParts(): Date {
-  const meetEndDate = new Date(data.meetStartDate);
-  meetEndDate.setDate(meetEndDate.getDate() - 18);
-  return meetEndDate;
+  return addPacificDays(data.meetStartDate, -18);
 }
