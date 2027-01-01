@@ -165,7 +165,7 @@ const instructionSections = {
 function InstructionModal({ instruction }: { instruction: ParkingInstructionType }) {
   return (
     <Modal>
-      <Modal.Trigger className={getBaseLinkStyle(true, true)}>
+      <Modal.Trigger className={getBaseLinkStyle(true)}>
         Turn by turn instructions from {instruction.modalLinkLabel}
       </Modal.Trigger>
       <Modal.Backdrop>

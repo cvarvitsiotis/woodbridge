@@ -11,6 +11,22 @@
   --color-surface: oklch(0.9799 0.0076 48.66);
 }
 
+@layer theme {
+  :root {
+    --link: oklch(51.1% 0.262 276.966);
+  }
+}
+
+@layer components {
+  .breadcrumbs .breadcrumbs__link[data-current="true"] {
+    @apply text-foreground;
+  }
+
+  .breadcrumbs .breadcrumbs__link[aria-disabled="true"] {
+    @apply opacity-100;
+  }
+}
+
 :root {
   color: var(--color-foreground);
 }

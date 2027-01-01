@@ -82,7 +82,7 @@ function NavbarDropdownTrigger({
         "bg-transparent p-0 text-lg font-normal",
         isHomePage && !isMenu && siteConfig.showAmbientVideo
           ? "text-white"
-          : isActive && "text-accent",
+          : isActive && "text-link",
       )}
       variant="ghost"
     >
@@ -126,13 +126,13 @@ export default function NavbarDropdown({
                 href={page.path}
                 textValue={page.menuLabel}
               >
-                <div className={clsx(isCurrentPage(page, pathname) && "text-accent")}>
+                <div className={clsx(isCurrentPage(page, pathname) && "text-link")}>
                   <DropdownItemIcon page={page} />
                 </div>
                 <Label
                   className={clsx(
                     "text-lg font-normal",
-                    isCurrentPage(page, pathname) && "text-accent",
+                    isCurrentPage(page, pathname) && "text-link",
                   )}
                 >
                   {page.menuLabel}

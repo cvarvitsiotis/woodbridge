@@ -19,7 +19,7 @@ function IconAndLink({ url, name, icon }: { url: string; name: string; icon: Rea
   return (
     <div className="flex items-center gap-2">
       {icon}
-      <BaseLink isExternal href={url} className="text-indigo-600 sm:text-lg">
+      <BaseLink isExternal href={url} className="sm:text-lg">
         {name}
       </BaseLink>
     </div>
