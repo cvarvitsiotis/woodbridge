@@ -9,7 +9,6 @@ export default function BaseLink({
   prefetch,
   scroll,
   className,
-  accentColor,
   underline,
   applyBaseLinkStyle = true,
   onClick,
@@ -21,7 +20,6 @@ export default function BaseLink({
   prefetch?: boolean;
   scroll?: boolean;
   className?: string;
-  accentColor?: boolean;
   underline?: boolean;
   applyBaseLinkStyle?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
@@ -34,7 +32,7 @@ export default function BaseLink({
       prefetch={prefetch}
       scroll={scroll}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
-      className={clsx(applyBaseLinkStyle && getBaseLinkStyle(accentColor, underline), className)}
+      className={clsx(applyBaseLinkStyle && getBaseLinkStyle(underline), className)}
       onClick={onClick}
       aria-label={ariaLabel}
     >

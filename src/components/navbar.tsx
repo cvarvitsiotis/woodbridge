@@ -103,10 +103,9 @@ function Menus({
             isHomePage && !isMenu && siteConfig.showAmbientVideo
               ? "text-white"
               : isCurrentPage(pages.contact, pathname)
-                ? "text-accent"
+                ? "text-link"
                 : "text-foreground",
           )}
-          accentColor={false}
           onClick={handleMenuAction}
         >
           {pages.contact.menuLabel}
@@ -141,7 +140,7 @@ function MenuToggleButton({ isHomePage, onClick }: { isHomePage: boolean; onClic
       className={clsx(
         "lg:hidden",
         isHomePage && siteConfig.showAmbientVideo ? "text-white" : "text-sky-950",
-        getBaseLinkStyle(false),
+        getBaseLinkStyle(),
       )}
     >
       <MenuLogo isWeight600={true} />
