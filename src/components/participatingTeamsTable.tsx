@@ -16,7 +16,7 @@ import { useDateNow } from "@/hooks/useDateNow";
 import { ParticipatingTeamType } from "@/types";
 
 const columns: ColumnProps[] = [
-  { id: "name", textValue: "School", width: 280, isRowHeader: true },
+  { id: "name", textValue: "School", width: 420, isRowHeader: true },
   { id: "raceDay", textValue: "Race Day", width: 150 },
   { id: "division", textValue: "Division", width: 80 },
   { id: "varsityHeat", textValue: "Varsity Heat", width: 110 },

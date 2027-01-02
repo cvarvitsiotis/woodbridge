@@ -11,14 +11,15 @@ export default function Body({ children }: { children: ReactNode }) {
   const isHomePage = pathname === pages.home.path;
 
   return (
-    <body
-      className={clsx(
-        "bg-linear-to-br bg-fixed from-indigo-200 to-[#ffd1b9]",
-        isHomePage ? "from-65%" : "from-50%",
-        "font-sans antialiased",
-      )}
-    >
-      {children}
+    <body className="relative isolate font-sans antialiased">
+      <div
+        aria-hidden="true"
+        className={clsx(
+          "pointer-events-none fixed inset-0 z-0 bg-linear-to-br from-indigo-200 to-[#ffd1b9]",
+          isHomePage ? "from-65%" : "from-50%",
+        )}
+      />
+      <div className="relative z-10">{children}</div>
     </body>
   );
 }
